@@ -63,7 +63,7 @@ def onSpot():
     elif language == "Serbian":
         guess_valid_text = "Unesi ostala pogodjena slova koja nisu mestu"
     guess_valid = st.text_input(guess_valid_text, key = "str2")
-    polu_pogodjena = list(guess_valid)
+    polu_pogodjena = list(guess_valid.lower())
     
     slova_nema_text = ""
     if language == "English":
@@ -73,7 +73,7 @@ def onSpot():
     elif language == "Serbian":
         slova_nema_text = "Slova koja nisu u reči"
     slova_nema = st.text_input(slova_nema_text, key = "str3")
-    nema_ih = list(slova_nema)
+    nema_ih = list(slova_nema.lower())
     file_name = ""
     if language == "Serbian":
         file_name = "5_chars_words_LT.txt"
@@ -85,17 +85,17 @@ def onSpot():
     Lines = file3.readlines()
     L = []
     Z = []
-    re_guess_corr = re.compile("^" + guess_corr.replace("_", ".") + "\n")
+    re_guess_corr = re.compile("^" + guess_corr.replace("_", ".") + "\n", re.IGNORECASE)
     count = 0
     
     
     for line in Lines:
-        List1 = [e for e in nema_ih if e in line]
+        List1 = [e for e in nema_ih if e in line.lower()]
         
         if List1:
             continue
         
-        List = [e for e in polu_pogodjena if e in line]
+        List = [e for e in polu_pogodjena if e in line.lower()]
 
         if re.match(re_guess_corr, line):
             if len(List) == (len(guess_valid)):
