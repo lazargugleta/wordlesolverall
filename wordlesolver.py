@@ -85,7 +85,7 @@ def onSpot():
     Lines = file3.readlines()
     L = []
     Z = []
-    re_guess_corr = re.compile("^" + guess_corr.replace("_", ".") + "\n", re.IGNORECASE)
+    re_guess_corr = re.compile("^" + guess_corr.replace("_", ".") + "$", re.IGNORECASE)
     count = 0
     
     
